@@ -1,0 +1,59 @@
+public class Queue {
+    private Node front;
+    private Node rear;
+
+    public Queue() {
+        front = null;
+        rear = null;
+    }
+
+    // Step 1: Implement enqueue().
+    // Add a new node at the rear of the queue.
+    public void enqueue(int value) {
+        Node newNode = new Node(value);
+        if (rear == null) {
+            front = rear = newNode;
+        } else {
+            rear.next= newNode;
+            rear = newNode;
+        }
+    }
+
+    // Step 2: Implement dequeue().
+    // Remove and return the front element.
+    public int dequeue() {
+        if (front == null){
+            return -1;
+        } else {
+            int return_element= front.data;
+            front = front.next;
+            return return_element;
+        }
+    }
+
+    // Step 3: Implement isEmpty().
+    public boolean isEmpty() {
+        return front == null;
+    }
+
+    public void display() {
+        if (isEmpty()) {
+            System.out.println("Empty");
+            return;
+        }
+
+        Node current = front;
+
+        while (current != null) {
+            System.out.print(current.data);
+
+            if (current.next != null) {
+                System.out.print(" -> ");
+            }
+
+            current = current.next;
+        }
+
+        System.out.println();
+    }
+}
