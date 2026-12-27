@@ -285,30 +285,32 @@ Forward stack (top -> bottom): Empty
 Answer the questions bellow:
 1. What is the current page after each operation?
 Operation               Current page
-Initial state	        
-Visit Google	        
-Visit YouTube	        
-Go back	                
-Visit Facebook	        
-Go back	                
-Go forward	            
-Visit StackOverflow	    
+Initial state           null (no page)
+Visit Google            google.com
+Visit YouTube           youtube.com
+Go back                 google.com
+Visit Facebook          Facebook.com
+Go back                 google.com
+Go forward              Facebook.com
+Visit StackOverflow     stackoverflow.com
 
 2. What happens to the forward stack when a new page is visited?
+It is cleared. We are on a new path, so there is no page to go forward to.
 
 
 3. Why are stacks appropriate for this problem?
+Because the last visited page is the first page we go back to (LIFO). The last page is always at the top, so we reach it in O(1).
 
 
 
 4. Found the time complexity of each methods bellow:
 Method      Time Complexity	        Explanation
-push()	          ?	                    ?
-pop()	          ?	                    ?
-peek()	          ?	                    ?
-visit()	          ?	(worst Case)        ?
-goBack()	      ?	                    ?
-goForward()	      ?	                    ?
+push()      O(1)                    Only the top changes.
+pop()       O(1)                    Top moves to the next node.
+peek()      O(1)                    Only reads the top.
+visit()     O(n) (worst case)       Forward stack is cleared one by one, n is the number of pages in it.
+goBack()    O(1)                    One push and one pop.
+goForward() O(1)                    One push and one pop.
 ---
 
 
@@ -397,7 +399,7 @@ Reversed array:
 
 - Found the Time complexity and explain:
 Measurement	        Complexity	        Explanation
-Time complexity	       ?                     ?
+Time complexity     O(n)                There are n/2 swaps and each swap is O(1), so it is O(n).
 
 ---
 
@@ -422,13 +424,15 @@ Assume the following conditions:
 Complete the following table. Write the time complexity of each operation.
 
 Operation	                Singly Linked List	    Doubly Linked List	    Stack	    Queue
-Insert at beginning	                ?	                    ?	              ?	          ?
-Insert at end	                    ?	                    ?	              ?	          ?
-Delete from beginning	            ?	                    ?	              ?	          ?
-Delete from end	                    ?	                    ?	              ?	          ?
-Access the middle element	        ?	                    ?	              ?	          ?
-Search for a value	                ?	                    ?	              ?	          ?
-Peek at first/top element	        ?	                    ?	              ?	          ?
+Insert at beginning         O(1)                    O(1)                    O(1)        O(1)*
+Insert at end               O(n)                    O(1)                    O(n)*       O(1)
+Delete from beginning       O(1)                    O(1)                    O(1)        O(1)
+Delete from end             O(n)                    O(1)                    O(n)*       O(n)*
+Access the middle element   O(n)                    O(n)                    O(n)        O(n)
+Search for a value          O(n)                    O(n)                    O(n)        O(n)
+Peek at first/top element   O(1)                    O(1)                    O(1)        O(1)
+
+* These are not normal stack/queue operations. The complexity is for the linked list inside. For the stack, beginning means top.
 
 
 **B. Analyze the following scenarios:**
@@ -439,18 +443,26 @@ Scenario 1:
 A system frequently inserts new elements at the beginning and deletes elements from the beginning.
 - Which data structure would you choose?
 - What is the complexity of both operations?
+Stack, because we add and remove from the same side (top). A singly linked list with head also works.
+Both operations are O(1).
 
 Scenario 2:
 A music playlist allows users to move both forward and backward through songs. The system frequently removes the last song.
 - Which data structure would you choose?
 - Why is a doubly linked list more suitable than a singly linked list?
 - What is the complexity of deleting the last element in each structure?
+Doubly linked list.
+It has both next and prev, so we can go forward and backward. In a singly linked list we can only go forward.
+Deleting the last element is O(1) in a doubly linked list with tail, O(n) in a singly linked list because we have to find the node before the last one.
 
 Scenario 3:
 A printer receives printing requests. The first document submitted must be printed first.
 - Which data structure should be used?
 - What are the complexities of insertion and deletion?
 - Why would a stack be inappropriate?
+Queue, because it is FIFO.
+Insertion (enqueue) and deletion (dequeue) are both O(1).
+Stack is LIFO, so the last document would be printed first and the first document would wait.
 
 **C. Analyze the sequence:**
 
@@ -471,4 +483,20 @@ a. Determine the time complexity of each operation.
 b. Which operation requires traversing the list?
 c. How would the complexity of deleting the last node change if this were a doubly linked list with both head and tail references?
 d. If the list contains 10,000 elements instead of 5, which operations become significantly more expensive?
+
+Answers:
+a.
+1. Insert 5 at the beginning: O(1)
+2. Insert 60 at the end: O(n)
+3. Delete the node containing 30: O(n)
+4. Search for 40: O(n)
+5. Delete the last node: O(n)
+6. Access the middle element: O(n)
+
+b. Operations 2, 3, 4, 5 and 6 need traversing. Only inserting at the beginning does not.
+
+c. It would be O(1), because we can reach the node before the last one with tail.prev.
+
+d. Operations 2, 3, 4, 5 and 6 become more expensive because they are O(n). Inserting at the beginning stays the same.
+
 ---
