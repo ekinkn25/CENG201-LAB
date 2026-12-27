@@ -14,11 +14,12 @@ public class BracketBalancedDemo {
                 "a(bc)def]"
         };
 
+        System.out.println("========== BALANCED BRACKET TEST ==========");
         for (String expression : expressions) {
 
             boolean result = BalancedBrackets.isBalanced(expression);
 
-            System.out.println(expression + " -> " + result);
+            System.out.println("Input: " + expression + " -> Output: " + result);
         }
     }
 }

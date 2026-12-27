@@ -8,6 +8,7 @@ public class ReverseEquationDemo {
 
         String[] equations = {
             "20-3+5*2",
+            "5+2*56-2/4",
             "123+45*6",
             "100/25-7"
         };
