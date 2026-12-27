@@ -1,4 +1,4 @@
-// TODO: Add package declaration
+package game.inventory;
 
 /**
  * Manages a collection of Items in the game shop.
@@ -15,13 +15,20 @@ public class Inventory {
 
     /** Adds an item to the inventory. */
     public void addItem(Item item) {
-        // TODO: Add item to the array, increment count
+        if (count == items.length) {
+            System.out.println("Inventory is full.");
+            return;
+        }
+        items[count] = item;
+        count++;
     }
 
     /** Displays name, genre, and stock count for every item. */
     public void displayAll() {
         System.out.println("--- Inventory Listing ---");
-        // TODO: Loop through items and print each one's public info
+        for (int i = 0; i < count; i++) {
+            System.out.println(String.format("%-15s | %-8s | Stock: %d", items[i].getName(), items[i].getGenre(), items[i].getStockCount()));
+        }
     }
 
     /**
@@ -31,6 +38,8 @@ public class Inventory {
      */
     public void auditSerialCodes() {
         System.out.println("--- Serial Code Audit ---");
-        // TODO: Loop through items, call item.getSerialCode() for each
+        for (int i = 0; i < count; i++) {
+            System.out.println(String.format("%-15s -> %s", items[i].getName(), items[i].getSerialCode()));
+        }
     }
 }
