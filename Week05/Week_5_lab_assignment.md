@@ -204,6 +204,9 @@ Final Queue Size: 7
  - dequeue(): Remove and return the first element (front). Check the queue if it is empty // T removedValue = ArrayName[front];// ArrayName[front] = null;// front++ //count--; // return removedValue;
  
 
+QUESTION: Why does it give an error when we add students[11] and what can we use?
+It gives ArrayIndexOutOfBoundsException. After removing 3 students count is 7, so isFull() returns false, but rear is still 9. When rear becomes 10 it is out of the array. The empty places are at the beginning of the array (0, 1, 2) and we never go back to them. We can use a circular queue: rear = (rear + 1) % items.length and front = (front + 1) % items.length. In toString() the index should also be (front + i) % items.length.
+
 ---
 
 ## Exercise 2: Bank Waiting Line Simulation using a Queue implemented with a Singly Linked List.
