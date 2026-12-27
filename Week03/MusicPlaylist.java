@@ -54,69 +54,80 @@ public class MusicPlaylist {
 
     // Remove a song from the playlist
     public void removeSong(String title) {
-        SongNode currentNode = head;
+        SongNode temp = head;
 
-        // TODO
-        // 1. Search for the song
-        while(currentNode == tail){
-            if(currentNode.title == title){
-                currentNode.prev = currentNode.next;
-            }
-
-            // 2. If the song does not exist, display a message as: "The song isn't in the playlist"
-            else{
-                System.out.println("The song isn't in the playlist");
-            }
-
-            currentNode = currentNode.next;
-            
+        while (temp != null && !temp.title.equals(title)) {
+            temp = temp.next;
         }
-        
-        // 3. Update the previous node's next pointer
-        // 4. Update the next node's prev pointer
-        // 5. Handle removing head
-        // 6. Handle removing tail
-        // 7. Handle removing the current song
+
+        if (temp == null) {
+            System.out.println("The song isn't in the playlist");
+            return;
+        }
+
+        if (temp == head) {
+            head = temp.next;
+        } else {
+            temp.prev.next = temp.next;
+        }
+
+        if (temp == tail) {
+            tail = temp.prev;
+        } else {
+            temp.next.prev = temp.prev;
+        }
+
+        if (temp == current) {
+            if (temp.next != null) {
+                current = temp.next;
+            } else {
+                current = temp.prev;
+            }
+        }
+
+        System.out.println("Removed: " + title);
     }
 
 
     // Move to the next song
     public void nextSong() {
-
-        // TODO
-        // If current is not null and current.next exists,
-        // move current to current.next.
-        //
-        // Otherwise, display:
-        // "Already at the last song of the playlist."
+        if (current != null && current.next != null) {
+            current = current.next;
+            System.out.println("Playing: " + current.title);
+        } else {
+            System.out.println("Already at the last song of the playlist.");
+        }
     }
 
 
     // Move to the previous song
     public void previousSong() {
-
-        // TODO
-        // If current is not null and current.prev exists,
-        // move current to current.prev.
-        //
-        // Otherwise, display:
-        // "Already at the first song of the playlist."
+        if (current != null && current.prev != null) {
+            current = current.prev;
+            System.out.println("Playing: " + current.title);
+        } else {
+            System.out.println("Already at the first song of the playlist.");
+        }
     }
 
 
     // Display the current song
     public void displayCurrentSong() {
-
-        // TODO
-        // Display the title of the current song.
+        if (current == null) {
+            System.out.println("The playlist is empty.");
+        } else {
+            System.out.println("Current Song: " + current.title);
+        }
     }
 
 
     // Display all songs
     public void displayPlaylist() {
-
-        // TODO
-        // Start from head and follow next pointer.
+        SongNode temp = head;
+        while (temp != null) {
+            System.out.print(temp.title + " <-> ");
+            temp = temp.next;
+        }
+        System.out.println("END");
     }
 }
-
