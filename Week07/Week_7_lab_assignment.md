@@ -518,23 +518,25 @@ Student Records (Forward):
 **Part D - Complete the table with the correct time complexity**
 
 Data structure Type	    Operation	                Best Case	Worst Case
-Queue	                Enqueue (with rear)	            ?           ?
-Queue	                Dequeue	                        ?           ?
-Doubly Linked List	    Insert at end (with tail)	    ?           ?
-Doubly Linked List	    Search by ID	                ?           ?
-Doubly Linked List	    Delete by ID	                ?           ?
-Selection Sort	        sorting	                        ?           ?
-Insertion Sort	        sorting	                        ?           ?
+Queue                   Enqueue (with rear)             O(1)        O(1)
+Queue                   Dequeue                         O(1)        O(1)
+Doubly Linked List      Insert at end (with tail)       O(1)        O(1)
+Doubly Linked List      Search by ID                    O(1)        O(n)
+Doubly Linked List      Delete by ID                    O(1)        O(n)
+Selection Sort          sorting                         O(n^2)      O(n^2)
+Insertion Sort          sorting                         O(n)        O(n^2)
 
 
 Why do the sorting algorithms have different complexities?
 Selection Sort
-______ in all cases
+O(n^2) in all cases
+It always looks at all the remaining nodes to find the minimum, even if the list is already sorted.
 
 
 
 Insertion Sort
-Best case:_________
+Best case: O(n), the list is already sorted so each node is compared only once.
+Worst case: O(n^2), the list is in reverse order so each node goes back to the beginning.
 
 
 ---

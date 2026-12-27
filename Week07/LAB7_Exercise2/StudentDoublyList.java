@@ -24,11 +24,13 @@ public class StudentDoublyList {
         }
 
         // Step 3: Otherwise, connect the new node to the current tail.
-        tail.next = newNode;
+        else {
+            tail.next = newNode;
+            newNode.prev = tail;
 
-        // Step 4: Update tail.
-        tail = tail.next;
-
+            // Step 4: Update tail.
+            tail = newNode;
+        }
     }
 
     // TODO 2: Search for a student using studentId.

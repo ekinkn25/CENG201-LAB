@@ -27,6 +27,9 @@ public class Queue {
         } else {
             int return_element= front.data;
             front = front.next;
+            if (front == null) {
+                rear = null;
+            }
             return return_element;
         }
     }
